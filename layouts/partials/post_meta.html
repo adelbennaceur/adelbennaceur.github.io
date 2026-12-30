@@ -14,7 +14,11 @@
 
 {{- if not (.Param "hideAuthor") -}}
 {{- with (partial "author.html" .) }}
+{{- if ($.Param "authorByline") }}
+{{- $scratch.Add "meta" (slice (printf "Written by %s" .)) }}
+{{- else }}
 {{- $scratch.Add "meta" (slice .) }}
+{{- end }}
 {{- end }}
 {{- end }}
 

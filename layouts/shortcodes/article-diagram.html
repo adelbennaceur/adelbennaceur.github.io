@@ -1,0 +1,13 @@
+{{- $src := .Get "src" -}}
+{{- $still := .Get "still" -}}
+<figure>
+    <a href="{{ $still | default $src }}">
+        <picture>
+            {{- with $still }}
+            <source media="(prefers-reduced-motion: reduce)" srcset="{{ . }}">
+            {{- end }}
+            <img src="{{ $src }}" alt="{{ .Get "alt" }}" width="{{ .Get "width" }}" height="{{ .Get "height" }}" style="height: auto" loading="lazy">
+        </picture>
+    </a>
+    <figcaption><p>{{ .Get "caption" | markdownify }}</p></figcaption>
+</figure>
