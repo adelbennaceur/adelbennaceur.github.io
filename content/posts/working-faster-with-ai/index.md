@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Your Hours Are the Bottleneck Now"
 description: "What my first attempt at autonomous research taught me about delegating work and protecting time for decisions."
 author: "Adel Bennaceur"
@@ -6,26 +6,16 @@ authorByline: true
 date: 2026-12-30
 draft: false
 ShowToc: true
-tags: ["AI agents", "automation", "productivity"]
+tags: ["AI agents", "automation", "productivity", "Research Engineering", "Engineering Productivity"]
 ---
 
-## Introduction
+My first attempt at autonomous research gave me a new job watching experiments. The second gave me time to think about what they meant.
 
-I'm a machine learning engineer. Most of my work is running research experiments. A typical day might start with a question about a model. If I change how I prepare the training data, will it improve the result? I decide what to change, run the experiment, and compare the result with the previous version. Then I decide what to try next.
+I'm a machine learning engineer, and I use AI agents every day. They write most of my code and help turn research questions into experiments. Letting them run an entire experiment seemed like a natural next step.
 
-I use AI agents every day. They write most of my code, help prepare experiments, and take a first pass at analyzing results. I can ask an agent to change a training script or rerun an evaluation, then review what it did. Once that became part of my routine, I started to wonder how much of an experiment could run while I was doing something else.
+**As AI makes execution increasingly scalable, the engineer's responsibility shifts toward defining the right problems and designing reliable systems of delegation. Human judgment belongs where it creates the most value.**
 
-Imagine I start ten experiments before I finish for the day. The next morning, I have ten results to review. My next experiment still has to wait. I need to check which runs used the right inputs, make sense of the differences, and decide what to try next.
-
-That's what I mean when I say your hours are the bottleneck. When you can run more work in parallel, your time can become the limit on what the team can learn from it. The trouble shows up at both ends of a run. Before it starts, you have to decide what to test. After it finishes, you have to decide what the result means. In between, the workflow can handle more of the execution if you give it a clear objective and a way to check its work.
-
-While trying to automate my research experiments, I came up with a simple framework. I call it **Sort, Shift, and Schedule**. I sort tasks by how much human judgment they need. I shift repeatable steps to agents once I can check the results. I schedule long runs around the decisions that start them and the time I need to review the results.
-
-The first workflow taught me what happens when you try to skip those steps.
-
-## The experiment I had to keep watching
-
-The first time I gave an agent an entire experiment, I expected to check in when it had a result. I wanted to see whether it could carry the work from an initial question through to evidence I could use.
+That experience led me to a simple framework I call **Sort, Shift, and Schedule**. Sort work by the judgment it needs. Shift repeatable steps toward autonomy once you can check their results. Schedule around the decisions that let other work proceed.
 
 The first version gave me more work. I gave the agents an open research question and enough freedom to pursue it. They chased dead ends. I had to decide whether to let each run continue, change direction, or stop. I was still making the decisions I expected to delegate, and now I had to follow the agent's work closely enough to make them.
 
@@ -49,17 +39,17 @@ I use three groups in practice.
 
 - **Human-led.** I decide which question to investigate, which evidence would change my mind, and what a surprising result means. An agent can collect related work or suggest explanations. I own the judgment.
 - **Agent with human review.** An agent drafts training code, prepares an analysis, or makes a change in a controlled environment. I inspect the evidence or approve an action before it has consequences.
-- **Unattended execution.** The agent runs a fixed benchmark, sweeps a defined set of parameters, or generates a standard report. The workflow checks the result and tells me about failures that need attention.
+- **Unattended execution.** The workflow runs a fixed benchmark, sweeps a defined set of parameters, or generates a standard report. The workflow checks the result and tells me about failures that need attention.
 
 The matrix has four cells because human involvement takes different forms. For an open research question, an agent can help me explore while I make the decision. For a migration, a check may be easy to run, but I still want a person to approve the change. Both arrangements reserve a specific decision for a person.
 
-This distinction also appears in OpenAI's November 2026 report on its research organization. OpenAI estimated that agents succeeded without human intervention on 79% of delegated training monitoring tasks and 35% of training launch tasks. Across its internal data, estimated success on tasks that would take a person two to four hours rose from 23% to 46%. OpenAI notes that researchers may have changed which tasks they delegated during that period. The numbers give me a reason to test what I can delegate within my own workflow. [OpenAI's November research report](https://openai.com/index/research-acceleration-jagged-frontier/)
+OpenAI's November report estimated success without human intervention at 79% for delegated training monitoring tasks and 35% for training launch tasks. Researchers' choices about what to delegate can affect those estimates. Its December 23 update reports 2.83 times as many logged experiments per active experimenter as the 2025 baseline. That figure covers the four weeks ending November 22. Experiment volume alone cannot establish how much useful research those runs produced. [OpenAI's research report and December update](https://openai.com/index/research-acceleration-jagged-frontier/)
 
 <!-- Editorial note: Confirm and add the original credit for the three-group sort before publishing. -->
 
 ## 2. Shift one task at a time
 
-When a task needs too much supervision, I look for one piece with a clear result. Suppose I want to find out why an evaluation score fell. The whole investigation may require judgment about the data, the model, and the metric. But I can ask an agent to rerun the reference configuration and show which settings or inputs differ. I can inspect that evidence while I decide which explanation to test first.
+A fixed benchmark can run predictably in a script. A scheduler can start recurring jobs, and deterministic checks can verify dataset versions. I use an agent when adaptation helps, such as investigating an unexpected failure or preparing a new comparison within explicit limits. The agent can choose a permitted next step and call the existing tools.
 
 When I find myself giving an agent the same instructions in more than one conversation, I turn the workflow into a **skill**. A skill is a set of instructions the agent can load when it needs to do that task again. For a benchmark rerun, the skill can tell the agent which baseline to use, where to find the data, and what to report.
 
@@ -80,15 +70,13 @@ That is the practical difference between asking an agent to be careful and desig
 
 The classification can change in either direction. I might revisit a task when a better check becomes available. I might restore human review when the data changes or the result starts informing a more consequential decision. Unattended execution applies to a particular workflow under particular conditions.
 
-### One benchmark, three stages
+### Is the automation worth building?
 
-Suppose a team sees a drop in its benchmark score after it changes how it prepares training data. The first question needs a person. Is the drop large enough to investigate? Does it appear across the whole benchmark or in one group of examples? Before I delegate a run, I would choose the comparison that could tell me whether the data change deserves another look.
+Before investing in a workflow, I consider how often I will use it and how much attention each run will still need. Setup time, maintenance, compute, and review all count. A task that takes ten minutes every day can justify more effort than a three-hour task I do once a quarter.
 
-For the first attempt, I would ask the agent to prepare the baseline and confirm which inputs each run uses. I would review the configuration before starting the experiment. If the agent used a cached dataset from another run, I would correct that choice and add a check for the dataset version. The next person should be able to see the mismatch in the report without reading a full log.
+Suppose a daily task takes 30 minutes manually. Building the automation takes five hours, and each automated run still needs five minutes of review. The saving is 25 minutes per run, so the initial investment pays back after 12 executions. That estimate excludes maintenance and compute costs.
 
-After several supervised runs, I could let that same comparison run unattended. I would give it the approved configurations and a fixed compute budget. If a check failed, the workflow would stop and show me the mismatch. If both runs passed, it would report their scores, the difference, and where to find the underlying results.
-
-I would still decide what the difference means. If one group of examples accounted for most of the drop, I might ask for a narrower experiment. If the difference stayed within the range I normally see across reruns, I might stop. The workflow can give me the evidence for that choice by morning. During the first version of my research workflow, I would have spent part of the evening gathering that evidence myself.
+Frequency changes when several engineers share the workflow. A setup that saves little time for one person may repay its cost quickly across a team. I want to know who will use it, how often, and who will maintain it when the inputs change.
 
 ## 3. Schedule the work around decisions
 
@@ -140,4 +128,4 @@ A reusable evaluation or experiment runner can make the whole team's work easier
 4. Start the dependent work early enough to make use of an unattended run.
 5. Reserve time to review the result before you start another batch.
 
-My first attempt at autonomous research gave me a new job watching experiments. The second gave me time to think about what they meant. That is the difference I look for now. When I can open a result in the morning and decide what to do next, the workflow is doing the work I meant to delegate.
+I want to spend more of my day deciding what is worth investigating and understanding what the results tell me. The workflow earns its place when it gives me that time, and when another engineer can use it with the same confidence.
