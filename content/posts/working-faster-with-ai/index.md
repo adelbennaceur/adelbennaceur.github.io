@@ -21,7 +21,9 @@ On the supervised runs, I had to be there while the agent worked. Some of that t
 
 {{< article-diagram src="figures/hours-before-after.png" width="960" height="460" alt="Before the redesign, I spent time watching and correcting the agent during the experiment. After the redesign, I set up the experiment and reviewed its result while the agent ran in between without routine supervision." caption="Figure 1. Before, I had to keep watching the run. After, I could define the experiment up front and return to review the result." >}}
 
-Which parts of the work actually needed me there? The easier it gets to run things in parallel, the more my job comes down to picking the right problem, setting up a workflow I can trust, and being there for the decisions that need my judgment.
+Which parts of the work actually needed me there?
+
+**As AI makes execution increasingly scalable, the engineer's responsibility shifts toward defining the right problems and designing reliable systems of delegation. Human judgment belongs where it creates the most value.**
 
 That experience gave me a simple framework I call **Sort, Shift, and Schedule**. I sort tasks by how much judgment they need, shift repeatable steps toward unattended execution once I can check the results, and schedule my day around the decisions that let other work start.
 
