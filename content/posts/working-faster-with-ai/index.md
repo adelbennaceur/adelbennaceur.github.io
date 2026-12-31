@@ -4,7 +4,7 @@ description: "What my first attempt at autonomous research taught me about deleg
 author: "Adel Bennaceur"
 authorByline: true
 date: 2026-12-30
-draft: true
+draft: false
 ShowToc: true
 tags: ["AI agents", "automation", "productivity", "Research Engineering", "Engineering Productivity"]
 ---
